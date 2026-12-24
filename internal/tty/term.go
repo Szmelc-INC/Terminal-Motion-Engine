@@ -5,7 +5,6 @@ import (
 	"os"
 	"sync"
 
-	"golang.org/x/sys/unix"
 	"golang.org/x/term"
 )
 
@@ -25,6 +24,7 @@ const (
 type Terminal struct {
 	in, out *os.File
 	state   *term.State
+	restore func() // undoes prepareOutput
 	once    sync.Once
 }
 
@@ -39,7 +39,7 @@ func Open() (*Terminal, error) {
 	if err != nil {
 		return nil, err
 	}
-	t := &Terminal{in: in, out: out, state: st}
+	t := &Terminal{in: in, out: out, state: st, restore: prepareOutput(out)}
 	out.WriteString(enterSeq)
 	return t, nil
 }
@@ -49,6 +49,7 @@ func (t *Terminal) Close() {
 	t.once.Do(func() {
 		t.out.WriteString(leaveSeq)
 		term.Restore(int(t.in.Fd()), t.state)
+		t.restore()
 	})
 }
 
@@ -57,17 +58,3 @@ func (t *Terminal) In() *os.File { return t.in }
 
 // Out returns the output file.
 func (t *Terminal) Out() *os.File { return t.out }
-
-// Size returns the grid size and the width/height ratio of one cell. The
-// ratio is 0 when the terminal does not report its pixel size.
-func (t *Terminal) Size() (cols, rows int, cellAspect float64) {
-	ws, err := unix.IoctlGetWinsize(int(t.out.Fd()), unix.TIOCGWINSZ)
-	if err != nil || ws.Col == 0 || ws.Row == 0 {
-		return 80, 24, 0
-	}
-	cols, rows = int(ws.Col), int(ws.Row)
-	if ws.Xpixel > 0 && ws.Ypixel > 0 {
-		cellAspect = (float64(ws.Xpixel) / float64(ws.Col)) / (float64(ws.Ypixel) / float64(ws.Row))
-	}
-	return
-}

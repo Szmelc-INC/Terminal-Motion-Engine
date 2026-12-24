@@ -10,7 +10,6 @@ import (
 	"runtime/debug"
 	"strings"
 	"sync"
-	"syscall"
 	"time"
 
 	"github.com/Szmelc-INC/Terminal-Motion-Engine/internal/engine"
@@ -205,8 +204,10 @@ func Run(cfg Config) (err error) {
 
 	events := tty.ReadEvents(t.In())
 	sigs := make(chan os.Signal, 4)
-	signal.Notify(sigs, syscall.SIGWINCH, syscall.SIGTERM, syscall.SIGHUP, syscall.SIGINT)
+	signal.Notify(sigs, quitSignals...)
 	defer signal.Stop(sigs)
+	resized, stopResize := watchResize(t)
+	defer stopResize()
 
 	a.meta = map[string]streamMeta{}
 	for _, st := range cfg.Streams {
@@ -269,10 +270,9 @@ func Run(cfg Config) (err error) {
 		case fn := <-a.async:
 			fn()
 			a.dirty = true
-		case sig := <-sigs:
-			if sig != syscall.SIGWINCH {
-				return nil
-			}
+		case <-sigs:
+			return nil
+		case <-resized:
 			a.resize()
 		case <-timer.C:
 		}
