@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"os/exec"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -98,7 +99,11 @@ func NewAudio(clock Clock, custom string) (*Audio, error) {
 		return true
 	}
 	if custom != "" {
-		if try("custom", exec.Command("sh", "-c", custom)) {
+		shell := exec.Command("sh", "-c", custom)
+		if runtime.GOOS == "windows" {
+			shell = exec.Command("cmd", "/C", custom)
+		}
+		if try("custom", shell) {
 			return a, nil
 		}
 		return nil, fmt.Errorf("audio sink command failed: %s", custom)
