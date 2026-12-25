@@ -1,7 +1,7 @@
 # Maintainer: SilverX <serainox@gmail.com>
 pkgname=termo
 _repo=Terminal-Motion-Engine
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Play media (gif/video) in the terminal as ASCII / ANSI art"
 arch=('x86_64' 'aarch64')
