@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-    <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/serainox420/serainox420/personal/vector/logo-white.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/serainox420/serainox420/personal/vector/logo-black.png">
+    <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/sernik77/serainox420/personal/vector/logo-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sernik77/serainox420/personal/vector/logo-black.png">
     <img src="https://i.imgur.com/qpgeyna.png" alt="termo" width="124" />
 
 </picture><h1><samp><b>𝙩𝙚𝙧𝙢𝙤</b></samp></h1>
@@ -456,14 +456,14 @@
 > <details><summary><b>Images / Logos</b></summary>
 >
 > Banners <br>
-> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/banner-black2.svg" alt="banner, black" width="280">
+> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/banner-black2.svg" alt="banner, black" width="280">
 > <br><br>
-> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/banner-white2.svg" alt="banner, white" width="280">
+> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/banner-white2.svg" alt="banner, white" width="280">
 > <br><br>
 > Logos <br>
-> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/logo-white.svg" alt="logo, white" width="80">
+> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/logo-white.svg" alt="logo, white" width="80">
 > <br><br>
-> <img src="https://raw.githubusercontent.com/serainox420/serainox420/refs/heads/personal/vector/logo-black.svg" alt="logo, black" width="80">
+> <img src="https://raw.githubusercontent.com/sernik77/serainox420/refs/heads/personal/vector/logo-black.svg" alt="logo, black" width="80">
 >
 > </details>
 
