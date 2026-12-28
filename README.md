@@ -69,6 +69,8 @@
 > ```sh
 > make install && make clean
 > ```
+> This also adds an icon and a menu entry that opens the file browser. For a desktop shortcut too, use `make install DESKTOP=1` or `make desktop-shortcut`.
+>
 > Or let Go fetch and build it in one step (installs into `~/go/bin`)
 > ```sh
 > go install github.com/Szmelc-INC/Terminal-Motion-Engine/cmd/termo@latest
@@ -313,6 +315,7 @@
 > ```sh
 > #   make                 # build ./termo
 > #   make install         # build and install to ~/.local/bin/termo  (override PREFIX)
+> #   make desktop-shortcut  # put a shortcut on the desktop
 > #   make test            # go vet + unit tests
 > #   make bench           # render benchmarks
 > #   make clean           # remove ./termo
