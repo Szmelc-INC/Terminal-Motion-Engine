@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=termo
+GenericName=Terminal media player
+Comment=Play GIFs and videos in the terminal as ASCII / ANSI art
+Exec=termo %F
+Icon=termo
+Terminal=true
+Categories=AudioVideo;Video;Player;X-Szmelc;
+Keywords=szmelc;gif;video;ascii;ansi;player;
+StartupNotify=false
