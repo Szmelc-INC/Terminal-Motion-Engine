@@ -22,7 +22,8 @@ import (
 	"github.com/Szmelc-INC/Terminal-Motion-Engine/internal/tty"
 )
 
-const version = "3.0.0"
+// version is a var so that release builds can stamp the tag: -ldflags "-X main.version=…".
+var version = "3.0.0"
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
